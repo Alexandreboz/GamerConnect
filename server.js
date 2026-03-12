@@ -11,6 +11,14 @@ app.use(express.json());
 app.use("/users", require("./routes/user.routes"));
 app.use("/groupes", require("./routes/groupe.routes"));
 app.use("/messages", require("./routes/message.routes"));
+app.use("/evenements", require("./routes/evenement.routes"));
+app.use("/badges", require("./routes/badge.routes"));
+
+
+// Route par défaut
+app.get("/", (req, res) => {
+  res.json({ message: "Bienvenue sur l'API GamerConnect 🎮", status: "online" });
+});
 
 const db = require("./db");
 
